@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Amir Exchange - Final Design</title>
+    <style>
+        :root {
+            --gold: #f1c40f;
+            --bg-blue: #0a192f; /* شینی تۆخی شاهانە */
+            --card-blue: #112240; /* ڕەنگی لاکێشەی دراوەکە */
+            --price-bg: #1d3557; /* ڕەنگی ناو لاکێشەی نرخەکان */
+            --green: #2ecc71;
+            --red: #ff4757;
+        }
+
+        body {
+            background: radial-gradient(circle at center, #172a45, #0a192f);
+            color: white;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            direction: ltr;
+        }
+
+        /* سیمبولە بڵاوەکان لە باگراوند */
+        .symbols-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+        .symbol {
+            position: absolute;
+            color: rgba(255, 255, 255, 0.03);
+            font-size: 120px;
+            font-weight: bold;
+        }
+
+        header {
+            background: #020c1b;
+            padding: 15px;
+            text-align: center;
+            border-bottom: 3px solid var(--gold);
+        }
+
+        .logo-text { font-size: 28px; font-weight: 900; color: var(--gold); margin: 0; }
+        .sub-logo { font-size: 14px; color: #8892b0; margin-top: 4px; }
+
+        .info-bar {
+            text-align: center;
+            padding: 10px;
+            background: rgba(0,0,0,0.3);
+            margin-bottom: 10px;
+        }
+        .clock { color: var(--gold); font-size: 22px; font-weight: bold; font-family: monospace; }
+
+        /* ستایلی سەرەکی ڕیزەکان */
+        .container {
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .row-item {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            width: 100%;
+        }
+
+        /* لاکێشەی دراوەکە (چەپ) */
+        .currency-label {
+            background: var(--card-blue);
+            flex: 1.2;
+            padding: 12px 8px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border-left: 4px solid var(--gold);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+
+        .flag { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; }
+        .cur-code { font-size: 18px; font-weight: 800; color: #e6f1ff; }
+
+        /* لاکێشەی نرخەکان (ناو و ڕاست) */
+        .price-box {
+            background: var(--price-bg);
+            flex: 1;
+            padding: 12px 5px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .label { font-size: 10px; color: #8892b0; text-transform: uppercase; margin-bottom: 2px; font-weight: bold; }
+        .price-val { font-size: 18px; font-weight: 900; }
+
+        .buy { color: var(--green); }
+        .sale { color: var(--red); }
+
+        /* تایتڵی ستونەکان لە سەرەوە */
+        .headers {
+            display: flex;
+            padding: 0 10px;
+            margin-bottom: 5px;
+            gap: 8px;
+        }
+        .h-item { flex: 1; text-align: center; font-size: 12px; color: var(--gold); font-weight: bold; text-transform: uppercase; }
+        .h-item:first-child { flex: 1.2; text-align: left; padding-left: 10px; }
+
+        @media (max-width: 400px) {
+            .price-val { font-size: 16px; }
+            .cur-code { font-size: 16px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="symbols-bg">
+    <div class="symbol" style="top: 10%; left: 5%;"> $ </div>
+    <div class="symbol" style="top: 40%; right: 10%;"> € </div>
+    <div class="symbol" style="top: 75%; left: 15%;"> £ </div>
+</div>
+
+<header>
+    <div class="logo-text">AMIR EXCHANGE</div>
+    <div class="sub-logo">نوسینگەی امیر بۆ ئاڵوگۆڕی دراو</div>
+</header>
+
+<div class="info-bar">
+    <div id="clock" class="clock">00:00:00 AM</div>
+    <div style="font-size: 16px; color: #2ecc71; margin-top: 3px;">0750 697 9493 | 0776 692 4058</div>
+</div>
+
+<div class="headers">
+    <div class="h-item">Currency</div>
+    <div class="h-item">Buy</div>
+    <div class="h-item">Sale</div>
+</div>
+
+<div class="container">
+    <div class="row-item">
+        <div class="currency-label">
+            <img class="flag" src="https://flagcdn.com/us.svg">
+            <span class="cur-code">USD</span>
+        </div>
+        <div class="price-box">
+            <span class="price-val buy">155,000</span>
+        </div>
+        <div class="price-box">
+            <span class="price-val sale">155,500</span>
+        </div>
+    </div>
+
+    <div class="row-item">
+        <div class="currency-label">
+            <img class="flag" src="https://flagcdn.com/eu.svg">
+            <span class="cur-code">EUR</span>
+        </div>
+        <div class="price-box">
+            <span class="price-val buy">167,000</span>
+        </div>
+        <div class="price-box">
+            <span class="price-val sale">168,250</span>
+        </div>
+    </div>
+
+    <div class="row-item">
+        <div class="currency-label">
+            <img class="flag" src="https://flagcdn.com/gb.svg">
+            <span class="cur-code">GBP</span>
+        </div>
+        <div class="price-box">
+            <span class="price-val buy">194,000</span>
+        </div>
+        <div class="price-box">
+            <span class="price-val sale">196,000</span>
+        </div>
+    </div>
+
+    <div class="row-item">
+        <div class="currency-label">
+            <img class="flag" src="https://flagcdn.com/tr.svg">
+            <span class="cur-code">TRY</span>
+        </div>
+        <div class="price-box">
+            <span class="price-val buy">4,750</span>
+        </div>
+        <div class="price-box">
+            <span class="price-val sale">4,850</span>
+        </div>
+    </div>
+
+    <div class="row-item">
+        <div class="currency-label">
+            <img class="flag" src="https://flagcdn.com/ir.svg">
+            <span class="cur-code">IRR</span>
+        </div>
+        <div class="price-box">
+            <span class="price-val buy">15,000,000</span>
+        </div>
+        <div class="price-box">
+            <span class="price-val sale">12,000,000</span>
+        </div>
+    </div>
+
+<div class="row-item">
+        <div class="currency-label">
+            <img class="flag" src="https://flagcdn.com/se.svg">
+            <span class="cur-code">SEK</span>
+        </div>
+        <div class="price-box">
+            <span class="price-val buy">14,250</span>
+        </div>
+        <div class="price-box">
+            <span class="price-val sale">14,500</span>
+        </div>
+    </div>
+
+    <div class="row-item">
+        <div class="currency-label">
+            <img class="flag" src="https://flagcdn.com/ae.svg">
+            <span class="cur-code">AED</span>
+        </div>
+        <div class="price-box">
+            <span class="price-val buy">42,150</span>
+        </div>
+        <div class="price-box">
+            <span class="price-val sale">42,400</span>
+        </div>
+    </div>
+
+    <div class="row-item">
+        <div class="currency-label">
+            <img class="flag" src="https://flagcdn.com/no.svg">
+            <span class="cur-code">NOK</span>
+        </div>
+        <div class="price-box">
+            <span class="price-val buy">14,350</span>
+        </div>
+        <div class="price-box">
+            <span class="price-val sale">14,600</span>
+        </div>
+    </div>
+
+    <div class="row-item">
+        <div class="currency-label">
+            <img class="flag" src="https://flagcdn.com/ca.svg">
+            <span class="cur-code">CAD</span>
+        </div>
+        <div class="price-box">
+            <span class="price-val buy">113,000</span>
+        </div>
+        <div class="price-box">
+            <span class="price-val sale">115,000</span>
+        </div>
+    </div>
+
+    <div class="row-item">
+        <div class="currency-label">
+            <img class="flag" src="https://flagcdn.com/jo.svg">
+            <span class="cur-code">JOD</span>
+        </div>
+        <div class="price-box">
+            <span class="price-val buy">218,000</span>
+        </div>
+        <div class="price-box">
+            <span class="price-val sale">221,000</span>
+        </div>
+    </div>
+
+    <div class="row-item">
+        <div class="currency-label">
+            <img class="flag" src="https://flagcdn.com/sa.svg">
+            <span class="cur-code">SAR</span>
+        </div>
+        <div class="price-box">
+            <span class="price-val buy">41,200</span>
+        </div>
+        <div class="price-box">
+            <span class="price-val sale">41,500</span>
+        </div>
+    </div>
+
+    <div class="row-item">
+        <div class="currency-label">
+            <img class="flag" src="https://flagcdn.com/dk.svg">
+            <span class="cur-code">DKK</span>
+        </div>
+        <div class="price-box">
+            <span class="price-val buy">22,100</span>
+        </div>
+        <div class="price-box">
+            <span class="price-val sale">22,400</span>
+        </div>
+    </div>
+
+    <div class="row-item">
+        <div class="currency-label">
+            <img class="flag" src="https://flagcdn.com/au.svg">
+            <span class="cur-code">AUD</span>
+        </div>
+        <div class="price-box">
+            <span class="price-val buy">101,000</span>
+        </div>
+        <div class="price-box">
+            <span class="price-val sale">103,000</span>
+        </div>
+    </div>
+
+    <div class="row-item">
+        <div class="currency-label">
+            <img class="flag" src="https://flagcdn.com/ch.svg">
+            <span class="cur-code">CHF</span>
+        </div>
+        <div class="price-box">
+            <span class="price-val buy">171,000</span>
+        </div>
+        <div class="price-box">
+            <span class="price-val sale">173,000</span>
+        </div>
+    </div>
+</div>
+
+<script>
+    function updateClock() {
+        const now = new Date();
+        let options = { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true };
+        document.getElementById('clock').innerText = now.toLocaleTimeString('en-US', options);
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+</script>
+
+</body>
+</html>
