@@ -54,7 +54,7 @@
 
 <div class="info-bar">
     <div id="clock" class="clock">00:00:00 AM</div>
-    <div style="font-size: 13px; color: #2ecc71;">0750 697 9493 | 0772 743 8252</div>
+    <div style="font-size: 16px; color: white;">0750 697 9493 | 0776 692 4058</div>
 </div>
 
 <div class="headers">
@@ -118,7 +118,7 @@
         document.getElementById('clock').innerText = now.toLocaleTimeString('en-US', { hour12: true, hour: '2-digit', minute: '2-digit', second: '2-digit' });
     }
 
-    setInterval(fetchRates, 10000); // ١٠ چرکە جارێک نرخەکان نوێ دەکاتەوە
+    setInterval(fetchRates, 2000); // ١٠ چرکە جارێک نرخەکان نوێ دەکاتەوە
     setInterval(updateClock, 1000);
     fetchRates();
     updateClock();
